@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Pont des Cultures — Paris</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --carbon: #0d0d0d;
+    --carbon-mid: #161616;
+    --carbon-light: #1f1f1f;
+    --copper: #b07845;
+    --copper-light: #d4a06a;
+    --copper-glow: rgba(176,120,69,0.15);
+    --emerald: #1e5e44;
+    --emerald-light: #2a7a5a;
+    --cream: #f2ebe0;
+    --cream-dim: #c8bfaf;
+    --white: #ffffff;
+    --gold-line: rgba(176,120,69,0.35);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--carbon);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--carbon); }
+  ::-webkit-scrollbar-thumb { background: var(--copper); border-radius: 2px; }
+
+  /* ══════════════ NAVBAR ══════════════ */
+  #navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    background: transparent;
+  }
+  #navbar.scrolled {
+    background: rgba(13,13,13,0.95);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 var(--gold-line);
+  }
+  #navbar.hidden { transform: translateY(-100%); }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: var(--copper-light);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--copper-light); }
+
+  .nav-cta {
+    background: var(--copper);
+    color: var(--carbon) !important;
+    padding: 10px 24px;
+    font-weight: 600 !important;
+    letter-spacing: 0.15em !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--copper-light) !important; transform: translateY(-1px); }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--cream);
+    transition: all 0.3s;
+  }
+
+  /* ══════════════ HERO ══════════════ */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(176,120,69,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 20% 70%, rgba(30,94,68,0.07) 0%, transparent 60%),
+      linear-gradient(170deg, #0d0d0d 0%, #111008 40%, #0a1209 70%, #0d0d0d 100%);
+  }
+
+  /* Animated marble texture */
+  .hero-marble {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(
+        135deg,
+        transparent,
+        transparent 120px,
+        rgba(176,120,69,0.6) 121px,
+        rgba(176,120,69,0.6) 122px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 200px,
+        rgba(176,120,69,0.3) 201px,
+        rgba(176,120,69,0.3) 202px
+      );
+  }
+
+  /* Floating copper orbs */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .hero-orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(176,120,69,0.12), transparent 70%);
+    top: -100px; right: -100px;
+    animation-delay: 0s;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(30,94,68,0.10), transparent 70%);
+    bottom: -50px; left: 10%;
+    animation-delay: -4s;
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  /* Fine horizontal lines (marble veins) */
+  .hero-veins {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.06;
+  }
+  .hero-veins::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--copper), transparent);
+    top: 35%;
+    animation: veinMove 12s linear infinite;
+  }
+  .hero-veins::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--copper-light), transparent);
+    top: 65%;
+    animation: veinMove 16s linear infinite reverse;
+  }
+  @keyframes veinMove {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0%); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 40px;
+    animation: heroReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  @keyframes heroReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .hero-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  .hero-logo span {
+    color: var(--copper-light);
+    font-style: italic;
+  }
+
+  .hero-separator {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--copper), transparent);
+    margin: 28px auto;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-dim);
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .hero-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(176,120,69,0.6);
+    margin-bottom: 52px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--copper);
+    color: var(--carbon);
+    padding: 14px 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--copper-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(176,120,69,0.3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    padding: 13px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(242,235,224,0.3);
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover {
+    border-color: var(--copper);
+    color: var(--copper-light);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+    animation: heroReveal 1.4s 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+  .scroll-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(176,120,69,0.5);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--copper), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ══════════════ SECTIONS COMMON ══════════════ */
+  section { padding: 120px 60px; }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--copper-light); }
+
+  .gold-rule {
+    width: 50px;
+    height: 1px;
+    background: var(--copper);
+    margin-bottom: 32px;
+  }
+
+  /* ══════════════ CONCEPT ══════════════ */
+  #concept {
+    background: var(--carbon-mid);
+    position: relative;
+    overflow: hidden;
+  }
+  #concept::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+  }
+  #concept::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+  }
+
+  .concept-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .concept-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--cream-dim);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .concept-text p strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .concept-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .pillar {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 28px;
+    background: var(--carbon);
+    border: 1px solid rgba(176,120,69,0.12);
+    border-left: 3px solid var(--copper);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .pillar:hover {
+    border-color: var(--copper-light);
+    transform: translateX(4px);
+  }
+
+  .pillar-icon {
+    font-size: 24px;
+    min-width: 36px;
+  }
+
+  .pillar h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .pillar p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--cream-dim);
+  }
+
+  /* Destination dots */
+  .destinations-strip {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  .dest-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 32px;
+    border-right: 1px solid var(--gold-line);
+    text-align: center;
+  }
+  .dest-item:last-child { border-right: none; }
+  .dest-flag { font-size: 20px; }
+  .dest-name {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    white-space: nowrap;
+  }
+
+  /* ══════════════ SPACES TEASER ══════════════ */
+  #espaces-teaser {
+    background: var(--carbon);
+    padding: 120px 0;
+  }
+  .espaces-header {
+    padding: 0 60px;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+
+  .espaces-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .espace-card {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .espace-card-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.7s ease;
+  }
+  .espace-card:hover .espace-card-bg { transform: scale(1.05); }
+
+  .bg-bistrot {
+    background: linear-gradient(135deg,
+      #1a0f08 0%,
+      #2d1a0d 30%,
+      #1e1408 60%,
+      #0d0806 100%
+    );
+  }
+  .bg-bistrot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 30%, rgba(176,120,69,0.2), transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='80' r='60' fill='none' stroke='rgba(176,120,69,0.15)' stroke-width='1'/%3E%3C/svg%3E") center/200px no-repeat;
+  }
+
+  .bg-salons {
+    background: linear-gradient(135deg,
+      #080d0a 0%,
+      #0e1f17 30%,
+      #0a1510 60%,
+      #060d09 100%
+    );
+  }
+  .bg-salons::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 40% 60%, rgba(30,94,68,0.25), transparent 60%);
+  }
+
+  .bg-rooftop {
+    background: linear-gradient(135deg,
+      #05080f 0%,
+      #0a1020 30%,
+      #070d1a 60%,
+      #040608 100%
+    );
+  }
+  .bg-rooftop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(80,100,180,0.12), transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(176,120,69,0.08), transparent 60%);
+  }
+
+  .espace-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13,13,13,0.95) 0%, rgba(13,13,13,0.3) 50%, transparent 100%);
+    z-index: 1;
+    transition: background 0.4s;
+  }
+  .espace-card:hover .espace-card-overlay {
+    background: linear-gradient(to top, rgba(13,13,13,0.98) 0%, rgba(13,13,13,0.5) 60%, rgba(13,13,13,0.1) 100%);
+  }
+
+  .espace-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px;
+    z-index: 2;
+  }
+
+  .espace-tag {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 12px;
+  }
+
+  .espace-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .espace-card p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--cream-dim);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s 0.1s, transform 0.4s 0.1s;
+    max-height: 0;
+    overflow: hidden;
+  }
+  .espace-card:hover p {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 100px;
+  }
+
+  .espace-discover {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper-light);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s 0.15s, transform 0.4s 0.15s;
+  }
+  .espace-card:hover .espace-discover {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .espace-discover::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+  .espace-card:hover .espace-discover::after { transform: translateX(4px); }
+
+  /* ══════════════ MENU ══════════════ */
+  #carte {
+    background: var(--carbon-mid);
+    position: relative;
+  }
+
+  .carte-header {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    text-align: center;
+  }
+
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 1px solid var(--gold-line);
+    margin-bottom: 60px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--cream-dim);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+    white-space: nowrap;
+  }
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--copper);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active { color: var(--copper-light); }
+  .tab-btn.active::after { transform: scaleX(1); }
+
+  .menu-pane {
+    display: none;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeIn 0.5s ease;
+  }
+  .menu-pane.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .menu-pane-header {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 60px;
+    margin-bottom: 60px;
+    align-items: center;
+  }
+
+  .menu-pane-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .menu-pane-title em { font-style: italic; color: var(--copper-light); }
+
+  .menu-pane-desc {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--cream-dim);
+    font-style: italic;
+  }
+
+  .menu-flag-box {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    background: var(--carbon);
+    border: 1px solid var(--gold-line);
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-flag-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, var(--copper-glow), transparent 70%);
+  }
+
+  .menu-category {
+    margin-bottom: 48px;
+  }
+
+  .menu-cat-title {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--copper);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--gold-line);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .menu-cat-title::before {
+    content: '■';
+    font-size: 6px;
+    color: var(--copper);
+  }
+
+  .menu-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2px;
+  }
+
+  .menu-item {
+    background: var(--carbon);
+    padding: 22px 24px;
+    border: 1px solid transparent;
+    transition: border-color 0.3s, transform 0.2s;
+    cursor: default;
+  }
+  .menu-item:hover {
+    border-color: var(--gold-line);
+    transform: translateY(-2px);
+  }
+
+  .menu-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    gap: 16px;
+  }
+
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .menu-item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--copper-light);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .menu-item-desc {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--cream-dim);
+    font-style: italic;
+  }
+
+  .menu-item-variants {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .variant-chip {
+    font-size: 10px;
+    padding: 3px 10px;
+    border: 1px solid var(--gold-line);
+    color: var(--cream-dim);
+    letter-spacing: 0.08em;
+  }
+
+  .menu-item.veg .menu-item-name::after {
+    content: ' 🌿';
+    font-size: 12px;
+  }
+
+  /* ══════════════ ESPACES RESERVATION ══════════════ */
+  #espaces {
+    background: var(--carbon);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .espaces-grid {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .espace-detail {
+    padding: 40px;
+    background: var(--carbon-mid);
+    border: 1px solid rgba(176,120,69,0.1);
+    transition: border-color 0.4s, box-shadow 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .espace-detail::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--copper);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+  .espace-detail:hover {
+    border-color: rgba(176,120,69,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .espace-detail:hover::before { transform: scaleX(1); }
+
+  .espace-detail-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    font-weight: 300;
+    color: rgba(176,120,69,0.12);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .espace-detail h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .espace-detail-sub {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 20px;
+  }
+
+  .espace-detail p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--cream-dim);
+    margin-bottom: 24px;
+  }
+
+  .espace-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .espace-features li {
+    font-size: 12px;
+    color: var(--cream-dim);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .espace-features li::before {
+    content: '—';
+    color: var(--copper);
+    font-size: 10px;
+  }
+
+  /* Reservation Form */
+  #reservation {
+    background: var(--carbon-mid);
+    position: relative;
+  }
+  #reservation::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+  }
+
+  .resa-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .resa-motif-tabs {
+    display: flex;
+    gap: 2px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .motif-btn {
+    background: var(--carbon);
+    border: 1px solid var(--gold-line);
+    color: var(--cream-dim);
+    padding: 12px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .motif-btn.selected,
+  .motif-btn:hover {
+    background: var(--copper);
+    color: var(--carbon);
+    border-color: var(--copper);
+  }
+
+  .resa-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .resa-form .full-width { grid-column: 1 / -1; }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-group label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--carbon);
+    border: 1px solid var(--gold-line);
+    color: var(--cream);
+    padding: 14px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--copper);
+  }
+  .form-group select option { background: var(--carbon-mid); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  /* ══════════════ PROFESSIONNELS ══════════════ */
+  #professionnels {
+    background: var(--carbon);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Large decorative text bg */
+  .pro-bg-text {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 300px;
+    font-weight: 300;
+    color: rgba(176,120,69,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pro-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pro-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 80px;
+    align-items: center;
+  }
+
+  .pro-header p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--cream-dim);
+  }
+
+  .pro-offers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .pro-offer {
+    background: var(--carbon-mid);
+    padding: 40px;
+    border: 1px solid rgba(176,120,69,0.08);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pro-offer:hover {
+    background: var(--carbon-light);
+    border-color: rgba(176,120,69,0.25);
+  }
+  .pro-offer::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--copper);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+  .pro-offer:hover::after { transform: scaleX(1); }
+
+  .pro-offer-icon { font-size: 36px; margin-bottom: 20px; }
+
+  .pro-offer h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .pro-offer-tag {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .pro-offer p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--cream-dim);
+  }
+
+  /* Carnet de Réseau */
+  .carnet-section {
+    margin-top: 80px;
+    padding: 60px;
+    background: var(--carbon-mid);
+    border: 1px solid var(--gold-line);
+    position: relative;
+    overflow: hidden;
+  }
+  .carnet-section::before {
+    content: '"';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 300px;
+    color: rgba(176,120,69,0.04);
+    top: -60px;
+    left: -20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .carnet-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .carnet-inner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .carnet-inner h2 em { font-style: italic; color: var(--copper-light); }
+
+  .carnet-inner p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--cream-dim);
+    margin-bottom: 16px;
+  }
+
+  .carnet-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .carnet-step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--copper);
+    line-height: 1;
+    min-width: 40px;
+  }
+
+  .step-text h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .step-text p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--cream-dim);
+    margin: 0;
+  }
+
+  /* ══════════════ FOOTER ══════════════ */
+  footer {
+    background: var(--carbon);
+    border-top: 1px solid var(--gold-line);
+    padding: 80px 60px 40px;
+  }
+
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 0.25em;
+    color: var(--copper-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--cream-dim);
+    margin-bottom: 24px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+  .social-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: border-color 0.3s, background 0.3s;
+    text-decoration: none;
+    color: var(--cream-dim);
+  }
+  .social-icon:hover {
+    border-color: var(--copper);
+    background: var(--copper-glow);
+    color: var(--copper-light);
+  }
+
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-col a {
+    font-size: 13px;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--cream); }
+
+  .footer-col address {
+    font-style: normal;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--cream-dim);
+  }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(176,120,69,0.1);
+    font-size: 11px;
+    color: rgba(200,191,175,0.4);
+  }
+
+  /* ══════════════ MOBILE MENU ══════════════ */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,13,13,0.97);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--copper-light); }
+  .mobile-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  /* ══════════════ RESPONSIVE ══════════════ */
+  @media (max-width: 1024px) {
+    .concept-grid, .pro-header, .carnet-inner { grid-template-columns: 1fr; gap: 40px; }
+    .espaces-cards, .espaces-grid, .pro-offers { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .menu-pane-header { grid-template-columns: 1fr; }
+    .menu-flag-box { display: none; }
+    .resa-form { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 80px 24px; }
+    #navbar { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-logo { font-size: 42px; }
+    .destinations-strip { flex-wrap: wrap; }
+    .dest-item { border-right: none; border-bottom: 1px solid var(--gold-line); padding: 12px 20px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Le Pont des Cultures</a>
+  <ul class="nav-links">
+    <li><a href="#concept">Le Concept</a></li>
+    <li><a href="#carte">Notre Carte</a></li>
+    <li><a href="#espaces">Espaces & Réservation</a></li>
+    <li><a href="#professionnels">Professionnels</a></li>
+    <li><a href="#reservation" class="nav-cta">Réserver</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#concept" onclick="toggleMenu()">Le Concept</a>
+  <a href="#carte" onclick="toggleMenu()">Notre Carte</a>
+  <a href="#espaces" onclick="toggleMenu()">Espaces & Réservation</a>
+  <a href="#professionnels" onclick="toggleMenu()">Professionnels</a>
+  <a href="#reservation" class="btn-primary" onclick="toggleMenu()" style="font-size:12px">Réserver</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-marble"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-veins"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Paris — Un carrefour gastronomique unique</p>
+    <h1 class="hero-logo">Le Pont<br><span>des Cultures</span></h1>
+    <div class="hero-separator"></div>
+    <p class="hero-tagline">L'élégance du métissage. Le sommet du réseau.</p>
+    <p class="hero-subtitle">Algérie &nbsp;·&nbsp; Île Maurice &nbsp;·&nbsp; Côte d'Ivoire &nbsp;·&nbsp; Sri Lanka &amp; Inde &nbsp;·&nbsp; France</p>
+    <div class="hero-cta-group">
+      <a href="#carte" class="btn-primary">Découvrir la Carte</a>
+      <a href="#reservation" class="btn-ghost">Réserver une Table</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-label">Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section id="concept">
+  <div class="concept-grid">
+    <div class="concept-text reveal">
+      <p class="section-eyebrow">Notre Histoire</p>
+      <h2 class="section-title">Un lieu,<br>deux <em>vocations</em></h2>
+      <div class="gold-rule"></div>
+      <p>Au cœur de Paris, <strong>Le Pont des Cultures</strong> est né d'une conviction : la table est le terrain fertile où les horizons se rencontrent, où les affaires se concluent et où les cultures s'enlacent.</p>
+      <p>Notre cuisine voyage à travers <strong>cinq régions du monde</strong> — Algérie, Île Maurice, Côte d'Ivoire, Sri Lanka & Inde du Sud, France — en sublimant des recettes authentiques transmises de génération en génération, revisitées avec une exigence gastronomique de haut vol.</p>
+      <p>Au-delà de la table, Le Pont des Cultures est un <strong>carrefour d'excellence professionnelle</strong> : un espace où les entrepreneurs, dirigeants et créatifs de demain se retrouvent, s'inspirent et bâtissent ensemble.</p>
+    </div>
+
+    <div class="concept-pillars">
+      <div class="pillar reveal reveal-delay-1">
+        <div class="pillar-icon">🍽️</div>
+        <div>
+          <h3>Voyage Gastronomique</h3>
+          <p>Cinq destinations culinaires authentiques, des recettes familiales sublimées par un savoir-faire gastronomique d'exception.</p>
+        </div>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="pillar-icon">🤝</div>
+        <div>
+          <h3>Réseau Professionnel</h3>
+          <p>Un cadre d'élégance pour vos rendez-vous d'affaires, privatisations et ateliers networking au cœur de Paris.</p>
+        </div>
+      </div>
+      <div class="pillar reveal reveal-delay-3">
+        <div class="pillar-icon">🌿</div>
+        <div>
+          <h3>Expérience Immersive</h3>
+          <p>Du bistrot chaleureux au rooftop panoramique, chaque espace raconte une histoire et invite à l'évasion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="destinations-strip reveal">
+    <div class="dest-item"><span class="dest-flag">🇩🇿</span><span class="dest-name">Algérie</span></div>
+    <div class="dest-item"><span class="dest-flag">🇲🇺</span><span class="dest-name">Île Maurice</span></div>
+    <div class="dest-item"><span class="dest-flag">🇨🇮</span><span class="dest-name">Côte d'Ivoire</span></div>
+    <div class="dest-item"><span class="dest-flag">🇱🇰</span><span class="dest-name">Sri Lanka & Inde</span></div>
+    <div class="dest-item"><span class="dest-flag">🇫🇷</span><span class="dest-name">France</span></div>
+  </div>
+</section>
+
+<!-- ESPACES TEASER -->
+<section id="espaces-teaser">
+  <div class="espaces-header reveal">
+    <p class="section-eyebrow">Nos Espaces</p>
+    <h2 class="section-title">Trois <em>univers</em>,<br>une même excellence</h2>
+  </div>
+  <div class="espaces-cards">
+    <div class="espace-card">
+      <div class="espace-card-bg bg-bistrot"></div>
+      <div class="espace-card-overlay"></div>
+      <div class="espace-card-content">
+        <p class="espace-tag">Rez-de-chaussée</p>
+        <h3>Le Bistrot</h3>
+        <p>Cuisine ouverte en cuivre, tables en velours émeraude, brassage culturel authentique. L'âme du Pont.</p>
+        <span class="espace-discover">Découvrir l'espace</span>
+      </div>
+    </div>
+    <div class="espace-card">
+      <div class="espace-card-bg bg-salons"></div>
+      <div class="espace-card-overlay"></div>
+      <div class="espace-card-content">
+        <p class="espace-tag">Premier Étage</p>
+        <h3>Les Salons Privés</h3>
+        <p>Insonorisation totale, équipement interactif, Wi-Fi très haut débit. Idéal pour conclure des affaires.</p>
+        <span class="espace-discover">Découvrir l'espace</span>
+      </div>
+    </div>
+    <div class="espace-card">
+      <div class="espace-card-bg bg-rooftop"></div>
+      <div class="espace-card-overlay"></div>
+      <div class="espace-card-content">
+        <p class="espace-tag">Dernier Étage</p>
+        <h3>Le Rooftop</h3>
+        <p>Vue panoramique sur Paris, cocktails signatures, atmosphère nocturne feutrée. L'expérience ultime.</p>
+        <span class="espace-discover">Découvrir l'espace</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTE -->
+<section id="carte">
+  <div class="carte-header reveal">
+    <p class="section-eyebrow">Notre Carte</p>
+    <h2 class="section-title">Un voyage<br>en <em>cinq escales</em></h2>
+    <div class="gold-rule" style="margin:0 auto"></div>
+    <p style="font-size:13px;color:var(--cream-dim);font-style:italic;margin-top:8px">Carte tournante — inspirée des saisons et des marchés</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="showTab('algerie', this)">🇩🇿 Algérie</button>
+    <button class="tab-btn" onclick="showTab('maurice', this)">🇲🇺 Île Maurice</button>
+    <button class="tab-btn" onclick="showTab('ivoire', this)">🇨🇮 Côte d'Ivoire</button>
+    <button class="tab-btn" onclick="showTab('srilanka', this)">🇱🇰 Sri Lanka & Inde</button>
+    <button class="tab-btn" onclick="showTab('france', this)">🇫🇷 France</button>
+    <button class="tab-btn" onclick="showTab('boissons', this)">🍷 Boissons & Vins</button>
+  </div>
+
+  <!-- ALGERIE -->
+  <div class="menu-pane active" id="tab-algerie">
+    <div class="menu-pane-header">
+      <div>
+        <h2 class="menu-pane-title">Voyage en <em>Algérie</em></h2>
+        <p class="menu-pane-desc">Des saveurs chaleureuses du Maghreb, entre chorba fumante, couscous généreux et douceurs orientales aux arômes de fleur d'oranger.</p>
+      </div>
+      <div class="menu-flag-box">🇩🇿</div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Entrées & Apéritifs</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Bourek Croustillant</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">Feuille de brick dorée, farcie au thon ou à la viande hachée, parfumée aux herbes fraîches.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Chorba Frik Traditionnelle</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Soupe au blé concassé, viande mijotée, pois chiches et mélange d'épices orientales.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Mhajeb Maison</span><span class="menu-item-price">6 €</span></div><p class="menu-item-desc">Crêpes feuilletées garnies d'un mélange fondant tomate–oignon, recette familiale.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Kesra & Felfel Grillé</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Pain de semoule maison accompagné de poivrons grillés à l'huile d'olive extra vierge.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Plats Principaux</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Rechta d'Alger</span><span class="menu-item-price">15 €</span></div><p class="menu-item-desc">Pâtes fines vapeur, sauce blanche au poulet fondant, pois chiches et cannelle.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Couscous Traditionnel d'Algérie</span><span class="menu-item-price">16 €</span></div><p class="menu-item-desc">Semoule légère, légumes de saison, viande mijotée, bouillon parfumé aux épices du bled.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Tajine Kefta Gourmand</span><span class="menu-item-price">14 €</span></div><p class="menu-item-desc">Boulettes de viande hachée en sauce tomate épicée, finies avec des œufs fondants.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Desserts</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Sfenj Dorés</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Beignets traditionnels légers et croustillants, servis chauds, saupoudrés de sucre.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Mhalbi Parfumé</span><span class="menu-item-price">6 €</span></div><p class="menu-item-desc">Crème douce à la fleur d'oranger, amandes effilées grillées et cannelle.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Msemmen au Miel</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Crêpes feuilletées nappées de miel d'acacia, croustillantes et fondantes.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÎLE MAURICE -->
+  <div class="menu-pane" id="tab-maurice">
+    <div class="menu-pane-header">
+      <div>
+        <h2 class="menu-pane-title">Délices de <em>l'Île Maurice</em></h2>
+        <p class="menu-pane-desc">Un mariage de cultures indo-créoles et chinoises, où le gingembre frais, la citronnelle et le rhum vieux s'invitent dans chaque assiette.</p>
+      </div>
+      <div class="menu-flag-box">🇲🇺</div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Entrées</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Gajacks Variés (Fritures)</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Gâteaux piment, samoussas croustillants et beignets de légumes (bringelle), chutney de tamarin.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Salade de Palmiste</span><span class="menu-item-price">9 €</span></div><p class="menu-item-desc">Cœur de palmier en lamelles, vinaigrette citron vert, crevettes séchées ou grillées.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Bouillon Crabes</span><span class="menu-item-price">11 €</span></div><p class="menu-item-desc">Bouillon épicé gingembre-citronnelle, crabes de mer mijotés aux herbes fraîches et piment oiseau.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Plats Principaux</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Mine Frire</span><span class="menu-item-price">14 €</span></div><p class="menu-item-desc">Nouilles de blé sautées au wok, poulet, crevettes et légumes croquants, sauce soja umami.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Bol Renversé</span><span class="menu-item-price">14 €</span></div><p class="menu-item-desc">Dôme de riz blanc sous un sauté de poulet et légumes chop suey, couronné d'un œuf miroir.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Cari Poule</span><span class="menu-item-price">15 €</span></div><p class="menu-item-desc">Poulet fermier mijoté en sauce massala aux feuilles de cari et gingembre, riz blanc, lentilles noires.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Desserts</h3>
+      <div class="menu-items">
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Sagamité au Lait</span><span class="menu-item-price">6 €</span></div><p class="menu-item-desc">Pudding de maïs crémeux à la cardamome et vanille, raisins secs, coulis de sucre roux.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Banane Flambée au Rhum</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">Bananes sautées au beurre et sucre de canne, flambées au rhum vieux mauricien, glace coco.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Gâteau Patate</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Chaussons de patate douce fourrés de noix de coco râpée et sucre, note douce et épicée.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CÔTE D'IVOIRE -->
+  <div class="menu-pane" id="tab-ivoire">
+    <div class="menu-pane-header">
+      <div>
+        <h2 class="menu-pane-title">Le Pont des <em>Cultures</em></h2>
+        <p class="menu-pane-desc">Ivoirien dans l'âme — attiéké parfumé, foutou généreux, alloco croustillant et bouillie de mil réconfortante. L'Afrique de l'Ouest dans toute sa splendeur.</p>
+      </div>
+      <div class="menu-flag-box">🇨🇮</div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Douceurs de l'Aube & Goûters</h3>
+      <div class="menu-items">
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Bouillie de Mil</span><span class="menu-item-price">à partir de 5 €</span></div><p class="menu-item-desc">Porridge traditionnel de grains de mil, texture douce. Version sucrée (lait, vanille) ou salée.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Gnonmi</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Petites galettes de riz et farine de mil frites, cœur moelleux. Icône de la gastronomie ivoirienne.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Accompagnements</h3>
+      <div class="menu-items">
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Ablos — Galettes Vapeur</span><span class="menu-item-price">4 €</span></div><p class="menu-item-desc">Petites galettes blanches à la vapeur, légèrement sucrées, idéales avec les plats en sauce.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Alloco</span><span class="menu-item-price">4 €</span></div><p class="menu-item-desc">Dés de bananes plantains frites, dorés et fondants, touche sucrée-salée irrésistible.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Attiéké</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Semoule de manioc fermentée vapeur, goût aigrelet. Idéal avec poissons grillés ou viandes braisées.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Igname Bouillie</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Tranches d'igname cuites à l'eau, tendres et fondantes. Saveur naturelle authentique.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Grands Classiques</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Foutou Sauce Graine</span><span class="menu-item-price">16 €</span></div><p class="menu-item-desc">Boules de banane plantain et manioc pilées, sauce «graine» rouge et onctueuse à la noix de palme.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Foufou Igname</span><span class="menu-item-price">15 €</span></div><p class="menu-item-desc">Igname pilée en pâte blanche élastique et fine, sauce claire ou sauce graine.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SRI LANKA & INDE -->
+  <div class="menu-pane" id="tab-srilanka">
+    <div class="menu-pane-header">
+      <div>
+        <h2 class="menu-pane-title">Saveurs du <em>Sous-Continent</em></h2>
+        <p class="menu-pane-desc">Du biryani au safran aux dosas croustillantes, en passant par les thalis généreux et les rolls sri lankais — un voyage entre épices, lait de coco et cardamome.</p>
+      </div>
+      <div class="menu-flag-box">🇱🇰</div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Entrées</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Rolls</span><span class="menu-item-price">à partir de 6 €</span></div><p class="menu-item-desc">Crêpe farcie, frite dorée et croustillante. Spécialité sri lankaise.</p><div class="menu-item-variants"><span class="variant-chip">Bœuf 7€</span><span class="variant-chip">Mouton 7€</span><span class="variant-chip">Poulet 7€</span><span class="variant-chip">Vég. 6€</span></div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Cuttlets</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">Croquettes de pommes de terre épicées, viande hachée ou légumes, pannés et frits.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Samosa</span><span class="menu-item-price">à partir de 5,5 €</span></div><p class="menu-item-desc">Pâte feuilletée triangulaire farcie et frite, servie avec chutney maison.</p><div class="menu-item-variants"><span class="variant-chip">Bœuf 6€</span><span class="variant-chip">Mouton 6€</span><span class="variant-chip">Poulet 6€</span><span class="variant-chip">Vég. 5,5€</span></div></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Vadai</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Beignets de lentilles croustillants aux épices et herbes, spécialité tamoule. Chutney coco.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Pains</h3>
+      <div class="menu-items">
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Naan à l'Ail</span><span class="menu-item-price">4 €</span></div><p class="menu-item-desc">Pain tandoor moelleux, beurre ail et persil, légèrement grillé.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Naan Cheese</span><span class="menu-item-price">4,5 €</span></div><p class="menu-item-desc">Pain tandoor moelleux farci de fromage fondu, doré au four tandoor.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Naan Nature</span><span class="menu-item-price">3,5 €</span></div><p class="menu-item-desc">Pain tandoor traditionnel, moelleux et légèrement soufflé.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Plats Principaux</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Biryani</span><span class="menu-item-price">à partir de 15 €</span></div><p class="menu-item-desc">Riz basmati parfumé au safran, épices aromatiques, raisins secs et noix de cajou. Servi avec raïta.</p><div class="menu-item-variants"><span class="variant-chip">Poulet 15€</span><span class="variant-chip">Mouton 17€</span><span class="variant-chip">Bœuf 17€</span><span class="variant-chip">Seafood 18€</span></div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Dosa</span><span class="menu-item-price">à partir de 11 €</span></div><p class="menu-item-desc">Crêpe de riz et lentilles fermentée, fine et croustillante. Servie avec sambar et chutney coco.</p><div class="menu-item-variants"><span class="variant-chip">Poulet 13€</span><span class="variant-chip">Bœuf 14€</span><span class="variant-chip">Seafood 15€</span><span class="variant-chip">Vég. 11€</span></div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Thalli (Thali)</span><span class="menu-item-price">à partir de 16 €</span></div><p class="menu-item-desc">Grand plateau traditionnel : riz, curry, dal, chutneys, raïta, pappadum et dessert du jour.</p><div class="menu-item-variants"><span class="variant-chip">Poulet 18€</span><span class="variant-chip">Mouton 19€</span><span class="variant-chip">Seafood 20€</span><span class="variant-chip">Vég. 16€</span></div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Devil</span><span class="menu-item-price">à partir de 15 €</span></div><p class="menu-item-desc">Frit et sauté dans une sauce piquante vinaigrée, piments, oignons et poivrons. Spécialité sri lankaise.</p><div class="menu-item-variants"><span class="variant-chip">Chicken 16€</span><span class="variant-chip">Paneer 15€</span></div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Idhiyappam (String Hopper)</span><span class="menu-item-price">à partir de 11 €</span></div><p class="menu-item-desc">Vermicelles de riz en nid vapeur, légers et délicats. Servis avec curry et lait de coco.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Pullao Végétarien</span><span class="menu-item-price">13 €</span></div><p class="menu-item-desc">Riz pilaf aux épices douces, légumes colorés sautés, noix de cajou, raisins secs et herbes fraîches.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Desserts</h3>
+      <div class="menu-items">
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Gulab Jamun</span><span class="menu-item-price">6 €</span></div><p class="menu-item-desc">Petites boules de lait concentré frites, imbibées de sirop à la rose et à la cardamome.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Kulfi</span><span class="menu-item-price">à partir de 5 €</span></div><p class="menu-item-desc">Crème glacée indienne traditionnelle au lait concentré, plus dense que la glace classique.</p><div class="menu-item-variants"><span class="variant-chip">Original</span><span class="variant-chip">Pistache 5,5€</span><span class="variant-chip">Rose 5,5€</span><span class="variant-chip">Mangue 5,5€</span></div></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Paal Paniyaram</span><span class="menu-item-price">5,5 €</span></div><p class="menu-item-desc">Petits gâteaux de riz dans un lait sucré à la cardamome, dessert festif du Tamil Nadu.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRANCE -->
+  <div class="menu-pane" id="tab-france">
+    <div class="menu-pane-header">
+      <div>
+        <h2 class="menu-pane-title">Carte <em>Gastronomique</em><br>de France</h2>
+        <p class="menu-pane-desc">La grande tradition culinaire française revisitée avec noblesse — escargots au beurre persillé, bœuf bourguignon fondant et crème brûlée à la vanille de Madagascar.</p>
+      </div>
+      <div class="menu-flag-box">🇫🇷</div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Entrées</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Escargots de Bourgogne</span><span class="menu-item-price">14 €</span></div><p class="menu-item-desc">Six escargots rôtis en coquille, beurre d'ail persillé, baguette grillée croustillante.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Soupe à l'Oignon Gratinée</span><span class="menu-item-price">12 €</span></div><p class="menu-item-desc">Bouillon de bœuf, oignons caramélisés, croûtons levain, gratin de Comté fondu.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Foie Gras de Canard</span><span class="menu-item-price">19 €</span></div><p class="menu-item-desc">Foie gras mi-cuit maison, confit d'oignons rouges au vin doux, brioche à la fleur de sel.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Plats Principaux</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Bœuf Bourguignon</span><span class="menu-item-price">22 €</span></div><p class="menu-item-desc">Bœuf fondant braisé au vin rouge de Bourgogne, lardons fumés, champignons, oignons grelots.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Blanquette de Veau</span><span class="menu-item-price">20 €</span></div><p class="menu-item-desc">Veau tendre en sauce veloutée crème citronnée, riz pilaf et petits légumes glacés.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Confit de Canard</span><span class="menu-item-price">21 €</span></div><p class="menu-item-desc">Cuisse de canard croustillante confite, jus réduit, pommes de terre sarladaises.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Desserts</h3>
+      <div class="menu-items">
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Crème Brûlée</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Crème onctueuse à la vanille de Madagascar, fine coque de sucre caramélisé au chalumeau.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Tarte Tatin</span><span class="menu-item-price">9 €</span></div><p class="menu-item-desc">Pommes caramélisées au beurre salé, servie tiède, caramel ambré, glace vanille.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Mousse au Chocolat</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Mousse aérienne chocolat noir 70%, copeaux de chocolat amer, tuile aux amandes.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOISSONS -->
+  <div class="menu-pane" id="tab-boissons">
+    <div class="menu-pane-header">
+      <div>
+        <h2 class="menu-pane-title">Boissons &<br><em>Vins</em></h2>
+        <p class="menu-pane-desc">Cocktails signatures, vins soigneusement sélectionnés, créations maison au jasmin et à la fleur d'oranger. Une carte liquide aussi voyageuse que notre cuisine.</p>
+      </div>
+      <div class="menu-flag-box">🍷</div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Cafés & Thés</h3>
+      <div class="menu-items">
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Espresso / Double</span><span class="menu-item-price">2 € / 3 €</span></div><p class="menu-item-desc">Café serré extrait sous pression, arôme intense, classique de bistrot.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Cappuccino / Latte</span><span class="menu-item-price">3,5 € / 4 €</span></div><p class="menu-item-desc">Espresso et lait vapeur — mousse légère ou lait crémeux généreux.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Sukku Malli Coffee</span><span class="menu-item-price">4 €</span></div><p class="menu-item-desc">Café traditionnel tamoul à base de gingembre sec, coriandre et épices, lait chaud.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Thé à la Menthe Traditionnel</span><span class="menu-item-price">3,5 €</span></div><p class="menu-item-desc">Thé vert sucré infusé à la menthe fraîche, servi en verre ou théière.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Masala Thé au Lait</span><span class="menu-item-price">4 €</span></div><p class="menu-item-desc">Thé noir infusé avec cardamome, gingembre, cannelle et lait chaud.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Boissons Fraîches Maison</h3>
+      <div class="menu-items">
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Cherbet au Jasmin</span><span class="menu-item-price">4 €</span></div><p class="menu-item-desc">Limonade artisanale parfumée au jasmin, légèrement pétillante, fraîche et florale.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Bissap (Hibiscus)</span><span class="menu-item-price">4,5 €</span></div><p class="menu-item-desc">Infusion d'hibiscus rouge, sucrée, légèrement acidulée. Emblème de l'Afrique de l'Ouest.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Mango Lassi</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Yaourt battu à la mangue Alphonso, légèrement sucré, épais et onctueux.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Jus Mixte Tropical</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Mélange de fruits frais de saison : mangue, ananas, fruit de la passion.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Cocktails</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Mojito</span><span class="menu-item-price">9 €</span></div><p class="menu-item-desc">Rhum blanc, citron vert frais, menthe fraîche, sucre de canne, eau gazeuse.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Old Fashioned</span><span class="menu-item-price">11 €</span></div><p class="menu-item-desc">Bourbon, sucre de canne, Angostura bitters, zeste d'orange. Classique américain.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Negroni</span><span class="menu-item-price">10 €</span></div><p class="menu-item-desc">Gin, Campari, vermouth rouge, zeste d'orange. Apéritif raffiné.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Kir Royal</span><span class="menu-item-price">10 €</span></div><p class="menu-item-desc">Crème de cassis et Champagne brut. L'apéritif chic à la française.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Mocktails</h3>
+      <div class="menu-items">
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Virgin Mojito</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">Citron vert frais, menthe fraîche, sucre de canne, eau gazeuse. Sans alcool.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Sunrise Tropical</span><span class="menu-item-price">7,5 €</span></div><p class="menu-item-desc">Jus de mangue, fruit de la passion, grenadine. Couleurs coucher de soleil.</p></div>
+        <div class="menu-item veg"><div class="menu-item-top"><span class="menu-item-name">Smoothie Exotique</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Mangue, coco, ananas, lait végétal. Onctueux et nourrissant.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3 class="menu-cat-title">Vins & Champagne</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Bordeaux Rouge (15cl)</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">Château Bordeaux AOP, tanins élégants, notes de fruits noirs et épices douces.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Bourgogne Blanc (15cl)</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">Chardonnay de Bourgogne, frais et minéral, notes d'agrumes et de beurre.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Champagne Brut (flûte 12cl)</span><span class="menu-item-price">12 €</span></div><p class="menu-item-desc">Champagne brut NV, bulles fines, notes de brioche et pomme verte.</p></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Rosé de Provence (15cl)</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">AOP Provence, pâle et délicat, notes de fraise et de pêche.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;font-size:11px;color:rgba(200,191,175,0.4);margin-top:40px;max-width:1200px;margin-left:auto;margin-right:auto">
+    🌿 Plats végétariens signalés · Allergènes disponibles sur demande · Prix TTC
+  </p>
+</section>
+
+<!-- ESPACES & RÉSERVATION -->
+<section id="espaces">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="reveal" style="text-align:center;margin-bottom:60px">
+      <p class="section-eyebrow">Nos Espaces</p>
+      <h2 class="section-title">Choisissez votre<br><em>cadre d'exception</em></h2>
+      <div class="gold-rule" style="margin:0 auto"></div>
+    </div>
+  </div>
+
+  <div class="espaces-grid">
+    <div class="espace-detail reveal reveal-delay-1">
+      <div class="espace-detail-num">01</div>
+      <h3>Le Bistrot</h3>
+      <p class="espace-detail-sub">Rez-de-chaussée · Convivialité & Découverte</p>
+      <p>Au cœur du restaurant, la cuisine ouverte en cuivre devient spectacle. Tables en velours émeraude, bonsaï monumental, cave à vins illuminée. L'épicentre du brassage culturel, là où tout commence.</p>
+      <ul class="espace-features">
+        <li>Cuisine ouverte visible depuis la salle</li>
+        <li>Cave à vins avec sélection internationale</li>
+        <li>Ambiance déjeuner et dîner</li>
+        <li>Idéal pour les déjeuners d'affaires informels</li>
+        <li>Service de 12h à 15h et 19h à 23h</li>
+      </ul>
+    </div>
+
+    <div class="espace-detail reveal reveal-delay-2">
+      <div class="espace-detail-num">02</div>
+      <h3>Les Salons Privés</h3>
+      <p class="espace-detail-sub">Premier Étage · Excellence Professionnelle</p>
+      <p>Conçus pour ceux qui ne laissent rien au hasard. Insonorisés, équipés des dernières technologies, ces salons transforment chaque rendez-vous en moment décisif.</p>
+      <ul class="espace-features">
+        <li>Insonorisation totale garantissant la confidentialité</li>
+        <li>Wi-Fi fibre dédié très haut débit</li>
+        <li>Écran interactif 4K et système de visioconférence</li>
+        <li>Accueil personnalisé et service attitré</li>
+        <li>Capacité : 8 à 40 personnes selon configuration</li>
+      </ul>
+    </div>
+
+    <div class="espace-detail reveal reveal-delay-3">
+      <div class="espace-detail-num">03</div>
+      <h3>Le Rooftop</h3>
+      <p class="espace-detail-sub">Dernier Étage · Vue & Prestige</p>
+      <p>La Paris s'étale à vos pieds. Le rooftop du Pont des Cultures redéfinit l'art de recevoir sous les étoiles, entre cocktails signatures et lumières de la capitale.</p>
+      <ul class="espace-features">
+        <li>Vue panoramique sur les toits de Paris</li>
+        <li>Bar à cocktails signatures ouvert en soirée</li>
+        <li>Privatisation possible pour événements exclusifs</li>
+        <li>Ouvert du jeudi au samedi dès 18h</li>
+        <li>Capacité : jusqu'à 120 personnes en cocktail</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSERVATION -->
+<section id="reservation">
+  <div class="resa-inner reveal">
+    <p class="section-eyebrow">Réservation</p>
+    <h2 class="section-title" style="text-align:center">Réservez votre<br><em>table</em></h2>
+    <div class="gold-rule" style="margin:0 auto 8px"></div>
+    <p style="font-size:13px;color:var(--cream-dim);text-align:center">Quel est le motif de votre venue ?</p>
+
+    <div class="resa-motif-tabs">
+      <button class="motif-btn selected" onclick="selectMotif(this)">🍽️ Déjeuner / Dîner</button>
+      <button class="motif-btn" onclick="selectMotif(this)">💼 Rendez-vous d'affaires</button>
+      <button class="motif-btn" onclick="selectMotif(this)">🎉 Privatisation</button>
+      <button class="motif-btn" onclick="selectMotif(this)">💻 Coworking</button>
+    </div>
+
+    <form class="resa-form" onsubmit="submitResa(event)">
+      <div class="form-group">
+        <label>Prénom & Nom</label>
+        <input type="text" placeholder="Alexandre Martin">
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" placeholder="alexandre@entreprise.com">
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="tel" placeholder="+33 6 00 00 00 00">
+      </div>
+      <div class="form-group">
+        <label>Nombre de couverts</label>
+        <select>
+          <option>1 personne</option>
+          <option>2 personnes</option>
+          <option selected>3–4 personnes</option>
+          <option>5–8 personnes</option>
+          <option>9–15 personnes</option>
+          <option>Plus de 15 personnes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date souhaitée</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Heure souhaitée</label>
+        <select>
+          <option>12h00</option>
+          <option>12h30</option>
+          <option>13h00</option>
+          <option>19h30</option>
+          <option>20h00</option>
+          <option>20h30</option>
+          <option>21h00</option>
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <label>Espace souhaité</label>
+        <select>
+          <option>Le Bistrot (RDC)</option>
+          <option>Salon Privé (1er étage)</option>
+          <option>Le Rooftop</option>
+          <option>Indifférent</option>
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <label>Message ou demande particulière</label>
+        <textarea placeholder="Allergies, occasion spéciale, aménagement particulier…"></textarea>
+      </div>
+    </form>
+
+    <div style="text-align:center">
+      <button class="btn-primary" onclick="submitResa(event)">Confirmer la Réservation</button>
+    </div>
+
+    <p style="font-size:11px;color:rgba(200,191,175,0.4);text-align:center;margin-top:20px">
+      Toute réservation sera confirmée par e-mail dans les 2 heures ouvrées.
+    </p>
+  </div>
+</section>
+
+<!-- PROFESSIONNELS & ÉVÉNEMENTS -->
+<section id="professionnels">
+  <div class="pro-bg-text">Réseau</div>
+
+  <div class="pro-inner">
+    <div class="pro-header reveal">
+      <div>
+        <p class="section-eyebrow">Professionnels & Événements</p>
+        <h2 class="section-title">Le Pont,<br>votre allié<br><em>stratégique</em></h2>
+        <div class="gold-rule"></div>
+      </div>
+      <p>Le Pont des Cultures transcende la simple restauration pour devenir un véritable <strong>écosystème de réussite</strong>. Ici, les tables ne servent pas seulement à manger — elles servent à décider, à convaincre, à célébrer et à bâtir des partenariats durables.<br><br>Nos offres professionnelles sont pensées pour s'intégrer naturellement dans le quotidien des <strong>dirigeants, entrepreneurs et créatifs</strong> qui font Paris.</p>
+    </div>
+
+    <div class="pro-offers">
+      <div class="pro-offer reveal reveal-delay-1">
+        <div class="pro-offer-icon">☀️</div>
+        <h3>Escale Pro</h3>
+        <span class="pro-offer-tag">Formule après-midi · Entreprises</span>
+        <p>De 14h à 18h, nos salons privés se transforment en espace de travail haut de gamme. Connexion fibre, café en continu, tableau interactif. La productivité au rythme du goût.</p>
+      </div>
+      <div class="pro-offer reveal reveal-delay-2">
+        <div class="pro-offer-icon">🌐</div>
+        <h3>Club Ambassadeur</h3>
+        <span class="pro-offer-tag">Adhésion annuelle · Premium</span>
+        <p>Accès prioritaire aux salons, tarifs préférentiels sur les privatisations, invitations aux soirées networking exclusives. Pour ceux qui font du réseau un art de vivre.</p>
+      </div>
+      <div class="pro-offer reveal reveal-delay-3">
+        <div class="pro-offer-icon">✨</div>
+        <h3>Privatisation Totale</h3>
+        <span class="pro-offer-tag">Événements · Sur mesure</span>
+        <p>Lancement de produit, séminaire d'entreprise, cocktail de prestige. Nous orchestrons chaque détail pour que votre événement soit mémorable, du menu au service.</p>
+      </div>
+    </div>
+
+    <!-- Carnet de Réseau -->
+    <div class="carnet-section reveal">
+      <div class="carnet-inner">
+        <div>
+          <p class="section-eyebrow">Notre Vision</p>
+          <h2>Le <em>Carnet de Réseau</em> — l'intelligence collective au service de votre ambition</h2>
+          <p>Au Pont des Cultures, nous ne nous contentons pas de vous accueillir — nous facilitons activement les rencontres qui changent des trajectoires professionnelles.</p>
+          <p>Notre <strong>Carnet de Réseau</strong> est un système unique qui met en relation les entrepreneurs, investisseurs et décideurs qui fréquentent notre établissement, selon leurs affinités et leurs projets.</p>
+          <a href="#reservation" class="btn-primary" style="margin-top:8px">Rejoindre le Club</a>
+        </div>
+        <div class="carnet-steps">
+          <div class="carnet-step">
+            <span class="step-num">01</span>
+            <div class="step-text">
+              <h4>Profil de Membre</h4>
+              <p>À votre inscription, vous créez un profil confidentiel précisant vos domaines d'expertise et vos intentions de réseau.</p>
+            </div>
+          </div>
+          <div class="carnet-step">
+            <span class="step-num">02</span>
+            <div class="step-text">
+              <h4>Matching Intelligent</h4>
+              <p>Notre équipe identifie discrètement les synergies entre membres présents lors de chaque service.</p>
+            </div>
+          </div>
+          <div class="carnet-step">
+            <span class="step-num">03</span>
+            <div class="step-text">
+              <h4>Mise en Relation</h4>
+              <p>Avec votre accord, nous facilitons les présentations au moment opportun — entre deux plats ou autour d'un verre au rooftop.</p>
+            </div>
+          </div>
+          <div class="carnet-step">
+            <span class="step-num">04</span>
+            <div class="step-text">
+              <h4>Ateliers & Conférences</h4>
+              <p>Chaque mois, des ateliers thématiques réunissent notre communauté autour d'experts et de sujets d'actualité business.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Le Pont des Cultures</div>
+      <p>Un voyage gastronomique à travers le monde, au cœur de Paris. Là où les cultures se rencontrent, les affaires se concluent et les saveurs s'épanouissent.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon">f</a>
+        <a href="#" class="social-icon">in</a>
+        <a href="#" class="social-icon">ig</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#concept">Le Concept</a></li>
+        <li><a href="#carte">Notre Carte</a></li>
+        <li><a href="#espaces">Nos Espaces</a></li>
+        <li><a href="#professionnels">Professionnels</a></li>
+        <li><a href="#reservation">Réserver</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#">🇩🇿 Algérie</a></li>
+        <li><a href="#">🇲🇺 Île Maurice</a></li>
+        <li><a href="#">🇨🇮 Côte d'Ivoire</a></li>
+        <li><a href="#">🇱🇰 Sri Lanka & Inde</a></li>
+        <li><a href="#">🇫🇷 France</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact & Horaires</h4>
+      <address>
+        Paris, France<br><br>
+        <strong style="color:var(--copper-light);font-style:normal">Lun–Ven</strong><br>
+        Déjeuner : 12h–15h<br>
+        Dîner : 19h–23h<br><br>
+        <strong style="color:var(--copper-light);font-style:normal">Sam–Dim</strong><br>
+        12h–23h30 (continu)<br><br>
+        contact@lepontdescultures.fr
+      </address>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Le Pont des Cultures — Tous droits réservés</span>
+    <span>Allergènes disponibles sur demande · Prix TTC</span>
+  </div>
+</footer>
+
+<script>
+  // ── Navbar scroll behavior ──
+  let lastScroll = 0;
+  const navbar = document.getElementById('navbar');
+
+  window.addEventListener('scroll', () => {
+    const current = window.scrollY;
+    if (current > 80) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+    if (current > lastScroll && current > 200) {
+      navbar.classList.add('hidden');
+    } else {
+      navbar.classList.remove('hidden');
+    }
+    lastScroll = current;
+  });
+
+  // ── Mobile menu ──
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ── Menu tabs ──
+  function showTab(id, btn) {
+    document.querySelectorAll('.menu-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── Reservation motif ──
+  function selectMotif(btn) {
+    document.querySelectorAll('.motif-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  // ── Fake form submit ──
+  function submitResa(e) {
+    e.preventDefault();
+    const btn = document.querySelector('#reservation .btn-primary');
+    btn.textContent = '✓ Demande envoyée';
+    btn.style.background = 'var(--emerald-light)';
+    setTimeout(() => {
+      btn.textContent = 'Confirmer la Réservation';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // ── Reveal on scroll ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
